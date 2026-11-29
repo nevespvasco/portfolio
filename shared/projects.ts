@@ -140,7 +140,7 @@ export const projects: Project[] = [
       },
     ],
     outcome:
-      "A private AI notepad for meetings, formerly WhisperBrain: records both sides of a call, transcribes on the device, knows who said what, and turns your notes into a summary with your own LLM.",
+      "A private AI notepad for meetings: records both sides of a call, transcribes on the device, knows who said what, and turns your notes into a summary with your own LLM.",
     tags: ["JavaScript", "Electron", "Node.js", "SQLite", "On-device AI"],
     repo: "https://github.com/nevespvasco/Undertalk",
     sections: [
