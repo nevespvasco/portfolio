@@ -47,6 +47,10 @@ export default defineNuxtConfig({
     // list at build time.
     prerender: { routes: ["/sitemap.xml", "/robots.txt"] },
   },
+  routeRules: {
+    // WhisperBrain was renamed Undertalk; keep old links (LinkedIn, CVs) working.
+    "/projects/whisperbrain": { redirect: { to: "/projects/undertalk", statusCode: 301 } },
+  },
   app: {
     pageTransition: { name: "page", mode: "out-in" },
   },

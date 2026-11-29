@@ -11,8 +11,8 @@
 //     FILEBRIDGE_APP_URL to include it. Cirnota's app is private, so only
 //     its public marketing pages are ever captured;
 //   - artwork copied from the project's own repository (ARTWORK_DIR);
-//   - WhisperBrain's README screenshots (demo data), from its repository
-//     (WHISPERBRAIN_DIR);
+//   - Undertalk's README screenshots (demo data), from its repository
+//     (UNDERTALK_DIR);
 //   - a generated cover for projects without a UI (PushGuard).
 //
 // PW_CHROMIUM_PATH points Playwright at an existing Chromium.
@@ -28,7 +28,7 @@ const outDir = (slug: string) => join("public", "projects", slug);
 
 const home = homedir();
 const artwork = process.env.ARTWORK_DIR ?? join(home, "Documents/github/isometric-lisbon");
-const whisperbrain = process.env.WHISPERBRAIN_DIR ?? join(home, "Documents/github/whisperbrain");
+const undertalk = process.env.UNDERTALK_DIR ?? join(home, "Documents/github/whisperbrain");
 
 type Capture = (page: Page) => Promise<void>;
 
@@ -85,14 +85,19 @@ const shots: Shot[] = [
     source: { url: "https://cirnota.pt/", before: cirnotaSection("cap-curriculo") },
   },
   {
-    project: "whisperbrain",
+    project: "undertalk",
     name: "cover",
-    source: { file: join(whisperbrain, "docs/screenshots/meeting-summary.png"), crop: true },
+    source: { file: join(undertalk, "docs/screenshots/meeting-summary.png"), crop: true },
   },
   {
-    project: "whisperbrain",
+    project: "undertalk",
     name: "gallery-1",
-    source: { file: join(whisperbrain, "docs/screenshots/transcript.png"), crop: true },
+    source: { file: join(undertalk, "docs/screenshots/transcript.png"), crop: true },
+  },
+  {
+    project: "undertalk",
+    name: "gallery-2",
+    source: { file: join(undertalk, "docs/screenshots/ask.png"), crop: true },
   },
 ];
 
@@ -156,7 +161,7 @@ try {
     if ("file" in shot.source) {
       if (!(await stat(shot.source.file).catch(() => null))) {
         console.warn(
-          `skipped ${shot.project}/${shot.name}: ${shot.source.file} not found (set ARTWORK_DIR or WHISPERBRAIN_DIR)`,
+          `skipped ${shot.project}/${shot.name}: ${shot.source.file} not found (set ARTWORK_DIR or UNDERTALK_DIR)`,
         );
         continue;
       }
